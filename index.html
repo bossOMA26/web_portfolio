@@ -3,9 +3,359 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Julius Fider Aviles | Professional Portfolio</title>
+    <style>
+        /* CSS Variables for a Formal Corporate Palette */
+        :root {
+            --primary-navy: #1b365d;
+            --accent-blue: #2b547e;
+            --bg-light: #f4f6f9;
+            --card-white: #ffffff;
+            --text-dark: #222222;
+            --text-muted: #555555;
+            --border-gray: #e0e4e8;
+        }
+
+        /* Reset & Base Styles */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Navigation Bar */
+        nav {
+            background-color: var(--primary-navy);
+            color: #ffffff;
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+        }
+
+        .nav-brand {
+            font-weight: 700;
+            font-size: 1.2rem;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .nav-links a {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: opacity 0.2s ease;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            opacity: 0.8;
+            text-decoration: underline;
+            text-underline-offset: 6px;
+        }
+
+        /* Hero / Header Section */
+        header {
+            background-color: var(--card-white);
+            border-bottom: 1px solid var(--border-gray);
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        header h1 {
+            color: var(--primary-navy);
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.5px;
+        }
+
+        header h2 {
+            color: var(--accent-blue);
+            font-size: 1.3rem;
+            font-weight: 500;
+            margin-bottom: 0.25rem;
+        }
+
+        header h3 {
+            color: var(--text-muted);
+            font-size: 1rem;
+            font-weight: 400;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 1.5rem;
+        }
+
+        .bio-summary {
+            max-width: 650px;
+            margin: 0 auto 2rem auto;
+            color: var(--text-muted);
+            font-size: 1.05rem;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-navy);
+            color: #ffffff;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            font-size: 0.95rem;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-blue);
+        }
+
+        /* Main Single-Page Layout Container */
+        main {
+            max-width: 900px;
+            margin: 2.5rem auto;
+            padding: 0 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        /* Section Cards */
+        section {
+            background-color: var(--card-white);
+            border: 1px solid var(--border-gray);
+            border-radius: 6px;
+            padding: 2rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.03);
+            opacity: 0;
+            transform: translateY(15px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-title {
+            color: var(--primary-navy);
+            font-size: 1.4rem;
+            border-bottom: 2px solid var(--primary-navy);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.5rem;
+            display: inline-block;
+        }
+
+        /* Skills Grid */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1rem;
+        }
+
+        .skill-item {
+            background-color: var(--bg-light);
+            border-left: 4px solid var(--primary-navy);
+            padding: 1rem 1.25rem;
+            border-radius: 4px;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .skill-item span {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 400;
+            color: var(--text-muted);
+            margin-top: 0.25rem;
+        }
+
+        /* Life Goals List */
+        .goals-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .goals-list li {
+            padding-left: 1.5rem;
+            position: relative;
+            font-size: 1.05rem;
+        }
+
+        .goals-list li::before {
+            content: "▪";
+            color: var(--primary-navy);
+            font-size: 1.4rem;
+            position: absolute;
+            left: 0;
+            top: -4px;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            border-top: 1px solid var(--border-gray);
+            margin-top: 3rem;
+            background-color: var(--card-white);
+        }
+
+        /* Print Media Query for Clean Resume Printing */
+        @media print {
+            nav, .btn-primary, footer {
+                display: none;
+            }
+            body {
+                background-color: #ffffff;
+            }
+            section {
+                box-shadow: none;
+                border: 1px solid #cccccc;
+                opacity: 1 !important;
+                transform: none !important;
+            }
+        }
+    </style>
 </head>
 <body>
-    <h1>This is my first Web page publish test</h1>
+
+    <!-- Sticky Navigation -->
+    <nav>
+        <div class="nav-brand">J.F. Aviles</div>
+        <ul class="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#goals">Career Goals</a></li>
+        </ul>
+    </nav>
+
+    <!-- Header / Profile Summary -->
+    <header id="about">
+        <h1>Julius Fider Aviles</h1>
+        <h2>Administrative Janitor</h2>
+        <h3>IT Department</h3>
+        <p class="bio-summary">
+            Dedicated government employee within the IT Department, currently expanding technical capabilities in HTML, CSS, and modern web development to build professional digital solutions.
+        </p>
+        <button class="btn-primary" id="printBtn">Print / Save as PDF</button>
+    </header>
+
+    <!-- Main Single-Page Content -->
+    <main>
+        <!-- Skills Section -->
+        <section id="skills" class="fade-section">
+            <h2 class="section-title">Core Skills</h2>
+            <div class="skills-grid">
+                <div class="skill-item">
+                    Microsoft Word
+                    <span>Document formatting & administrative reports</span>
+                </div>
+                <div class="skill-item">
+                    Microsoft Excel
+                    <span>Data entry, spreadsheets & record organization</span>
+                </div>
+                <div class="skill-item">
+                    Basic Computer Knowledge
+                    <span>Hardware upkeep, OS navigation & IT support</span>
+                </div>
+                <div class="skill-item">
+                    HTML &amp; CSS (In Progress)
+                    <span>Web page structure, styling & responsive layouts</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Career & Life Goals Section -->
+        <section id="goals" class="fade-section">
+            <h2 class="section-title">Professional &amp; Life Goals</h2>
+            <ul class="goals-list">
+                <li><strong>Master Web Development:</strong> Build a strong foundation in front-end technologies including HTML, CSS, and JavaScript.</li>
+                <li><strong>Advance Career Skills:</strong> Continuously improve technical and administrative competencies to add greater value within the IT Department.</li>
+                <li><strong>Develop a Personal Portfolio:</strong> Design, build, and maintain a complete, professional portfolio website showcasing ongoing projects.</li>
+            </ul>
+        </section>
+
+        <!-- Portfolio Statement Section -->
+        <section id="statement" class="fade-section">
+            <h2 class="section-title">Welcome to My Portfolio</h2>
+            <p>
+                This portfolio demonstrates structured web design using semantic HTML5, responsive CSS Grid and Flexbox layouts, and interactive JavaScript. Every section is organized for clarity, readability, and professional presentation.
+            </p>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; <span id="currentYear"></span> Julius Fider Aviles. All rights reserved.</p>
+    </footer>
+
+    <!-- JavaScript for Interactivity -->
+    <script>
+        // 1. Automatically update the copyright year in the footer
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+        // 2. Print / Save Resume as PDF button functionality
+        document.getElementById('printBtn').addEventListener('click', function () {
+            window.print();
+        });
+
+        // 3. Smooth fade-in animation as sections enter the viewport
+        const sections = document.querySelectorAll('.fade-section');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.15 });
+
+        sections.forEach(section => observer.observe(section));
+
+        // 4. Highlight active navigation link while scrolling
+        const navLinks = document.querySelectorAll('.nav-links a');
+        window.addEventListener('scroll', () => {
+            let current = '';
+            document.querySelectorAll('header, section').forEach(block => {
+                const blockTop = block.offsetTop - 100;
+                if (pageYOffset >= blockTop) {
+                    current = block.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+
 </body>
+</html>
+
+
+
+
 </html>
